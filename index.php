@@ -1,3 +1,26 @@
+<?php
+
+session_start();
+
+$host = "localhost";
+$user = "root";
+$pass = "root";
+$db = 'sistema_simples';
+
+$conn = new mysqli($host,$user,$pass,$db);
+
+if ( $conn -> connect_error){
+
+    echo " <script> console.log('erro na conexão com o banco')</script>";
+
+}else{
+
+echo "<script>console.log('conexão com o banco foi um sucesso')</script>";
+
+}
+
+?> 
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,5 +29,16 @@
 </head>
 <body>
     <h1>Tela de Login - PHP</h1>
+
+    <form action="POST">
+
+    <label>Usuarios</label>
+    <input type="text" name="usuario"> <br>
+    <label>Senha</label>
+    <input type="password" name="senha"> <br>
+
+    <button type="submit">Entrar</button>
+
+    </form>
 </body>
 </html>
